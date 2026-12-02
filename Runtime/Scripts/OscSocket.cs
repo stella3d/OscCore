@@ -15,7 +15,7 @@ namespace OscCore
 #endif
         readonly Socket m_Socket;
         readonly Thread m_Thread;
-        bool m_Disposed;
+        volatile bool m_Disposed;
         bool m_Started;
 
         public int Port { get; }
@@ -81,9 +81,9 @@ namespace OscCore
         public void Dispose()
         {
             if (m_Disposed) return;
+            m_Disposed = true;
             m_Socket.Close();
             m_Socket.Dispose();
-            m_Disposed = true;
         }
     }
 }
